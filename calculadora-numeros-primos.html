@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora de Números Primos</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+    :root{
+      --bg1: #2a5298;
+      --bg2: #1e3c72;
+      --accent: #00c9a7;
+      --gold: #ffe082;
+    }
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      color: #fff;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+    h1 { font-size: 2.2rem; margin: 8px 0; }
+    input[type="number"] {
+      width: 220px; padding: 12px 14px; font-size: 16px;
+      border: none; border-radius: 8px; margin-right: 8px; outline: none;
+    }
+    button {
+      padding: 10px 16px; font-size: 15px; border: none; border-radius: 8px;
+      background: linear-gradient(180deg,var(--accent),#00b395); color: white;
+      cursor: pointer; transition: transform .15s ease;
+    }
+    button:hover { transform: translateY(-3px); }
+    #result {
+      margin-top: 16px; background: rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 14px; min-height: 120px;
+      white-space: pre-wrap; text-align:left; overflow:auto; max-height:320px;
+    }
+    .prime { color: var(--gold); font-weight:700; }
+  </style>
+</head>
+<body>
+  <h1>🔢 Calculadora de Números Primos</h1>
+  <p>Introduce un número y descubre todos los números primos hasta ese valor.</p>
+  <input id="limit" type="number" placeholder="Hasta qué número..." min="2" value="100" />
+  <button id="run">Calcular</button>
+  <button id="clear">Limpiar</button>
+  <div id="result">Aquí aparecerán los números primos.</div>
+  <script>
+    function generarPrimos(max) {
+      const primos = [];
+      for (let n = 2; n <= max; n++) {
+        let esPrimo = true;
+        for (let d = 2; d <= Math.sqrt(n); d++) {
+          if (n % d === 0) { esPrimo = false; break; }
+        }
+        if (esPrimo) primos.push(n);
+      }
+      return primos;
+    }
+    const runBtn = document.getElementById('run');
+    const clearBtn = document.getElementById('clear');
+    const limitInput = document.getElementById('limit');
+    const resultDiv = document.getElementById('result');
+    runBtn.addEventListener('click', () => {
+      const max = parseInt(limitInput.value, 10);
+      if (!max || max < 2) {
+        resultDiv.textContent = "Por favor, escribe un número válido (mayor o igual a 2).";
+        return;
+      }
+      resultDiv.textContent = "Calculando…";
+      setTimeout(() => {
+        const primos = generarPrimos(max);
+        resultDiv.innerHTML = `<strong>Primos hasta ${max}:</strong><br><br>` + primos.map(p => `<span class='prime'>${p}</span>`).join(', ');
+      }, 200);
+    });
+    clearBtn.addEventListener('click', () => {
+      resultDiv.textContent = "Aquí aparecerán los números primos.";
+      limitInput.value = "";
+    });
+  </script>
+</body>
+</html>
